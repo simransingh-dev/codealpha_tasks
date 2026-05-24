@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            padding:20px;
+        }
+
+        .cart-item{
+            border:1px solid gray;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:10px;
+        }
+
+        button{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 12px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>My Cart</h1>
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+
+    <h2>{{ item.product.name }}</h2>
+
+    <p>Price: ₹{{ item.product.price }}</p>
+
+    <p>Quantity: {{ item.quantity }}</p>
+
+    <p>Total: ₹{{ item.total_price }}</p>
+
+    <a href="{% url 'remove' item.id %}">
+        <button>Remove</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+<h2>Grand Total: ₹{{ total }}</h2>
+
+<a href="/">
+    <button style="background:black;">
+        Continue Shopping
+    </button>
+</a>
+<a href="{% url 'place_order' %}">
+
+    <button>
+        Place Order
+    </button>
+
+</a>
+
+</body>
+</html>
